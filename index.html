@@ -3,90 +3,111 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>[Cafe Name] | Coffee, tea and fresh bakes in [Neighbourhood]</title>
-<meta name="description" content="[Cafe Name] is a neighbourhood cafe in [Neighbourhood]. Fresh coffee, tea and bakes, and a weekday morning pairing to start your day.">
+<title>Plum &amp; Crumb | Family bakery cafe on Lantern Lane</title>
+<meta name="description" content="Plum &amp; Crumb is a family-run bakery cafe on Lantern Lane. Fresh pastries from 6:30am, good coffee, and a free pastry on weekday mornings.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --oat: #F6EFE3;
-    --sand: #EADFC8;
-    --olive: #3F4A2B;
-    --terracotta: #A9482B;
-    --muted: #5B5F4A;
-    --display: "Fraunces", Georgia, "Times New Roman", serif;
-    --body: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --plum: #3F1D3B;
+    --plum-soft: #6A4466;
+    --oat: #F6EEDF;
+    --oat-deep: #E9DCC2;
+    --crust: #B4552D;
+    --cream: #FFFAF0;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0;
     background: var(--oat);
-    color: var(--olive);
-    font-family: var(--body);
+    color: var(--plum);
+    font-family: "Nunito Sans", "Segoe UI", Helvetica, Arial, sans-serif;
     font-size: 1.0625rem;
     line-height: 1.6;
   }
-  a, button { min-height: 44px; }
-  a:focus-visible, button:focus-visible {
-    outline: 3px solid var(--terracotta);
+  h1, h2, h3 {
+    font-family: "Fraunces", Georgia, "Times New Roman", serif;
+    line-height: 1.15;
+    margin: 0;
+  }
+  a { color: inherit; }
+  a:focus-visible, .btn:focus-visible {
+    outline: 3px solid var(--crust);
     outline-offset: 3px;
   }
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-  h1, h2, h3 { font-family: var(--display); line-height: 1.15; margin: 0; }
 
-  /* Hero: split with big colour block */
-  .hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); min-height: 520px; }
-  .hero-text { display: flex; flex-direction: column; justify-content: center; padding: 72px 48px 72px max(24px, calc((100vw - 1080px) / 2 + 24px)); }
-  .eyebrow { font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.8125rem; color: var(--terracotta); margin: 0 0 16px; }
-  h1 { font-size: clamp(2.5rem, 6vw, 4.25rem); font-weight: 700; }
-  .welcome { font-size: 1.25rem; max-width: 30ch; margin: 20px 0 0; }
-  .hero-block {
-    background: var(--olive);
-    color: var(--oat);
-    display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
-    padding: 56px 48px;
-    gap: 28px;
+  /* Hero: split with a big colour block */
+  .hero { display: grid; grid-template-columns: 1.1fr 0.9fr; min-height: 480px; }
+  .hero-text { padding: 72px 24px 72px max(24px, calc((100vw - 1080px) / 2 + 24px)); display: flex; flex-direction: column; justify-content: center; gap: 20px; }
+  .eyebrow { font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: .8125rem; color: var(--plum-soft); margin: 0; }
+  h1 { font-size: clamp(2.75rem, 7vw, 5rem); font-weight: 700; }
+  h1 span { color: var(--crust); }
+  .welcome { font-size: 1.25rem; max-width: 30ch; margin: 0; }
+  .btn {
+    display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px;
+    background: var(--plum); color: var(--oat); text-decoration: none; font-weight: 600;
+    border-radius: 999px; align-self: flex-start;
   }
-  .hero-block svg { width: 96px; height: 96px; }
-  .hours h2 { font-size: 1.5rem; margin-bottom: 12px; }
-  .hours dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; }
-  .hours dt { font-weight: 700; }
-  .hours dd { margin: 0; }
+  .btn:hover { background: var(--crust); }
+  .hero-block {
+    background: var(--plum); color: var(--oat);
+    display: flex; align-items: center; justify-content: center; padding: 48px 24px;
+    position: relative; overflow: hidden;
+  }
+  .hero-block svg { position: absolute; right: -40px; bottom: -40px; width: 280px; opacity: .18; }
+  .hours-card {
+    position: relative; background: var(--oat); color: var(--plum);
+    padding: 28px 32px; border-radius: 20px; width: 100%; max-width: 340px;
+  }
+  .hours-card h2 { font-size: 1.375rem; margin-bottom: 12px; }
+  .hours-card dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; }
+  .hours-card dt { font-weight: 600; }
+  .hours-card dd { margin: 0; }
+  .early { margin: 14px 0 0; font-size: .9375rem; color: var(--plum-soft); border-top: 1px solid var(--oat-deep); padding-top: 12px; }
 
-  /* Menu: cards with thin top rule */
-  section { padding: 80px 0; }
-  .section-head { margin-bottom: 40px; max-width: 52ch; }
-  .section-head h2 { font-size: clamp(1.875rem, 4vw, 2.5rem); }
-  .section-head p { color: var(--muted); margin: 12px 0 0; }
+  /* Menu */
+  .menu { padding: 88px 0 72px; }
+  .section-head { margin-bottom: 40px; }
+  .section-head h2 { font-size: clamp(2rem, 4vw, 2.75rem); }
+  .section-head p { margin: 8px 0 0; color: var(--plum-soft); }
   .menu-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-  .card { border-top: 4px solid var(--terracotta); background: var(--sand); padding: 28px 24px 32px; }
-  .card h3 { font-size: 1.5rem; margin-bottom: 20px; }
+  .card { border: 2px solid var(--plum); border-radius: 18px; padding: 28px 24px; background: transparent; }
+  .card h3 { font-size: 1.5rem; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 2px dotted var(--crust); }
   .card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
-  .item-name { font-weight: 700; display: block; }
-  .item-desc { color: var(--muted); font-size: 0.9375rem; display: block; }
+  .item-name { display: block; font-weight: 600; }
+  .item-desc { display: block; color: var(--plum-soft); font-size: .9375rem; }
 
-  /* Weekday morning note */
-  .weekday { background: var(--terracotta); color: #fff; padding: 64px 0; }
-  .weekday .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 760px; }
-  .weekday h2 { font-size: clamp(1.75rem, 4vw, 2.375rem); }
-  .weekday p { margin: 0; font-size: 1.125rem; }
-  .weekday .tag { font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.8125rem; }
+  /* Weekday note */
+  .weekday { background: var(--oat-deep); padding: 64px 0; }
+  .weekday .wrap { display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: center; }
+  .badge {
+    width: 128px; height: 128px; border-radius: 50%; background: var(--crust); color: var(--cream);
+    display: grid; place-items: center; text-align: center; font-family: "Fraunces", Georgia, serif;
+    font-weight: 700; line-height: 1.1; padding: 12px;
+  }
+  .badge small { display: block; font-family: "Nunito Sans", sans-serif; font-weight: 600; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
+  .weekday h2 { font-size: clamp(1.75rem, 3.5vw, 2.25rem); margin-bottom: 8px; }
+  .weekday p { margin: 0; max-width: 56ch; }
 
-  footer { background: var(--olive); color: var(--oat); padding: 48px 0; }
-  footer .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-  footer h2 { font-size: 1.25rem; margin-bottom: 8px; }
+  /* Footer */
+  footer { background: var(--plum); color: var(--oat); padding: 56px 0; }
+  footer .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  footer h2 { font-size: 1.5rem; }
+  footer h3 { font-family: "Nunito Sans", sans-serif; font-size: .8125rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; margin-bottom: 8px; color: var(--oat-deep); }
   footer p { margin: 0; }
 
   @media (max-width: 760px) {
-    .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-    .hero-text { padding: 48px 16px; }
+    .hero { grid-template-columns: 1fr; min-height: 0; }
+    .hero-text { padding: 56px 16px 40px; }
     .hero-block { padding: 40px 16px; }
+    .menu { padding: 56px 0 48px; }
     .wrap { padding: 0 16px; }
-    section { padding: 56px 0; }
     .menu-grid { grid-template-columns: minmax(0, 1fr); }
-    footer .wrap { grid-template-columns: minmax(0, 1fr); }
+    .weekday .wrap { grid-template-columns: 1fr; gap: 20px; }
+    footer .wrap { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -94,87 +115,86 @@
 
 <header class="hero">
   <div class="hero-text">
-    <p class="eyebrow">[Neighbourhood] cafe</p>
-    <h1>[Cafe Name]</h1>
-    <p class="welcome">[One-sentence welcome: a warm line about what the cafe is like.]</p>
+    <p class="eyebrow">Family bakery cafe &middot; Lantern Lane</p>
+    <h1>Plum <span>&amp;</span> Crumb</h1>
+    <p class="welcome">Warm pastries, slow coffee and a seat with your name on it. Come in, the oven's already on.</p>
+    <a class="btn" href="#visit">Find us</a>
   </div>
   <div class="hero-block">
-    <svg viewBox="0 0 96 96" role="img" aria-label="Coffee cup with steam" fill="none" stroke="#F6EFE3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M20 44h48v14a18 18 0 0 1-18 18h-12a18 18 0 0 1-18-18z"/>
-      <path d="M68 48h6a8 8 0 0 1 0 16h-8"/>
-      <path d="M34 34c-4-5 4-8 0-14M46 34c-4-5 4-8 0-14M58 34c-4-5 4-8 0-14"/>
-    </svg>
-    <div class="hours">
+    <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle cx="100" cy="100" r="96" fill="none" stroke="#F6EEDF" stroke-width="8"/><circle cx="100" cy="100" r="60" fill="none" stroke="#F6EEDF" stroke-width="8"/><circle cx="100" cy="100" r="24" fill="#F6EEDF"/></svg>
+    <div class="hours-card">
       <h2>Opening hours</h2>
       <dl>
-        <dt>Mon to Fri</dt><dd>[7:00am to 3:00pm]</dd>
-        <dt>Saturday</dt><dd>[8:00am to 4:00pm]</dd>
-        <dt>Sunday</dt><dd>[8:00am to 2:00pm]</dd>
+        <dt>Mon &ndash; Fri</dt><dd>6:30am &ndash; 3:00pm</dd>
+        <dt>Sat &ndash; Sun</dt><dd>7:30am &ndash; 4:00pm</dd>
       </dl>
+      <p class="early">First bake out of the oven at 6:30 sharp.</p>
     </div>
   </div>
 </header>
 
 <main>
-  <section id="menu">
+  <section class="menu" aria-labelledby="menu-title">
     <div class="wrap">
       <div class="section-head">
-        <h2>The menu</h2>
-        <p>Made fresh through the day. [Replace with the cafe's own items and prices.]</p>
+        <h2 id="menu-title">What's on today</h2>
+        <p>Baked in-house every morning. When it's gone, it's gone.</p>
       </div>
       <div class="menu-grid">
         <article class="card">
-          <h3>Coffee</h3>
+          <h3>From the oven</h3>
           <ul>
-            <li><span class="item-name">Flat white</span><span class="item-desc">[Short description]</span></li>
-            <li><span class="item-name">Long black</span><span class="item-desc">[Short description]</span></li>
-            <li><span class="item-name">Latte</span><span class="item-desc">[Short description]</span></li>
-            <li><span class="item-name">Iced coffee</span><span class="item-desc">[Short description]</span></li>
+            <li><span class="item-name">Plum Butter Croissant</span><span class="item-desc">Flaky, laminated, filled with house plum butter.</span></li>
+            <li><span class="item-name">Brown Butter Kouign-Amann</span><span class="item-desc">Caramelised edges and a soft, buttery centre.</span></li>
+            <li><span class="item-name">Seeded Sourdough Loaf</span><span class="item-desc">Slow-fermented over two days. Sliced on request.</span></li>
+            <li><span class="item-name">Cardamom Bun</span><span class="item-desc">Twisted, sugared and still warm at 7am.</span></li>
           </ul>
         </article>
         <article class="card">
-          <h3>Tea and more</h3>
+          <h3>Coffee &amp; tea</h3>
           <ul>
-            <li><span class="item-name">Pot of tea</span><span class="item-desc">[Short description]</span></li>
-            <li><span class="item-name">Hot chocolate</span><span class="item-desc">[Short description]</span></li>
-            <li><span class="item-name">Fresh juice</span><span class="item-desc">[Short description]</span></li>
+            <li><span class="item-name">Flat White</span><span class="item-desc">Double shot of our house blend, silky milk.</span></li>
+            <li><span class="item-name">Oat Cortado</span><span class="item-desc">Small, strong and smooth. Made with barista oat milk.</span></li>
+            <li><span class="item-name">Batch Brew</span><span class="item-desc">Single-origin filter coffee, refills welcome.</span></li>
+            <li><span class="item-name">Roasted Barley Tea</span><span class="item-desc">Caffeine-free, toasty and gently sweet.</span></li>
           </ul>
         </article>
         <article class="card">
-          <h3>Bakes and bites</h3>
+          <h3>Something savoury</h3>
           <ul>
-            <li><span class="item-name">Butter croissant</span><span class="item-desc">[Short description]</span></li>
-            <li><span class="item-name">Pastry of the day</span><span class="item-desc">[Short description]</span></li>
-            <li><span class="item-name">Toastie</span><span class="item-desc">[Short description]</span></li>
-            <li><span class="item-name">Banana bread</span><span class="item-desc">[Short description]</span></li>
+            <li><span class="item-name">Egg &amp; Chive Brioche</span><span class="item-desc">Soft scrambled egg, chive butter, toasted brioche.</span></li>
+            <li><span class="item-name">Ham &amp; Gruyere Toastie</span><span class="item-desc">Pressed on sourdough with a little mustard.</span></li>
+            <li><span class="item-name">Mushroom Tart</span><span class="item-desc">Thyme, roasted mushrooms, flaky pastry shell.</span></li>
+            <li><span class="item-name">Tomato Soup of the Day</span><span class="item-desc">Served with a buttered heel of sourdough.</span></li>
           </ul>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="weekday" id="weekday-mornings">
+  <section class="weekday" aria-labelledby="weekday-title">
     <div class="wrap">
-      <span class="tag">Weekday mornings</span>
-      <h2>Early Bird Pairing</h2>
-      <p>Any filter coffee or tea with the pastry of the day for [price], Monday to Friday until [10:30am]. [Offer is a suggestion: confirm with the cafe.]</p>
+      <div class="badge" aria-hidden="true"><span><small>Tue &ndash; Fri</small>Before<br>8:30am</span></div>
+      <div>
+        <h2 id="weekday-title">Weekday morning treat</h2>
+        <p>Order any large coffee between opening and 8:30am, Tuesday to Friday, and your first pastry is on us. Pick the one that's warmest.</p>
+      </div>
     </div>
   </section>
 </main>
 
-<footer>
+<footer id="visit">
   <div class="wrap">
     <div>
-      <h2>[Cafe Name]</h2>
-      <p>Coffee, tea and fresh bakes.</p>
+      <h2>Plum &amp; Crumb</h2>
     </div>
     <div>
-      <h2>Find us</h2>
-      <p>[Street address]<br>[Neighbourhood, City, Postcode]</p>
+      <h3>Find us</h3>
+      <p>14 Lantern Lane<br>Riverside</p>
     </div>
     <div>
-      <h2>Hours</h2>
-      <p>Mon to Fri [7:00am to 3:00pm]<br>Sat [8:00am to 4:00pm]<br>Sun [8:00am to 2:00pm]</p>
+      <h3>Hours</h3>
+      <p>Mon &ndash; Fri: 6:30am &ndash; 3:00pm<br>Sat &ndash; Sun: 7:30am &ndash; 4:00pm</p>
     </div>
   </div>
 </footer>

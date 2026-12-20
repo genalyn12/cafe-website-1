@@ -1,12 +1,16 @@
-# [Cafe Name]
+# Plum & Crumb
 
-One-page cafe website. Plain static HTML, no build step.
+One-page site for Plum & Crumb, a family bakery cafe. Plain static HTML, no build step.
 
 ## Files
 
 - `index.html`: the whole site (HTML and CSS)
-- `vercel.json`: Vercel settings (clean URLs, no trailing slash)
+- `vercel.json`: clean URLs, no trailing slash
 - `README.md`: this file
+
+## Preview locally
+
+Open `index.html` in a browser, or run `npx serve .` in this folder.
 
 ## Deploy on Vercel
 
@@ -16,10 +20,6 @@ One-page cafe website. Plain static HTML, no build step.
 4. Leave the build command and output directory empty.
 5. Deploy.
 
-## Preview locally
-
-Open `index.html` in a browser, or run `npx serve .` in this folder.
-
 ## Editing
 
-Hours, menu items and address are plain text in `index.html`. Search for `[` to find every placeholder that still needs real details.
+Hours, menu and address are plain text in `index.html`. Colours are CSS custom properties at the top of the `<style>` block. All details in this version are fictional and should be replaced with the client's real ones.
