@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Cafe Name] | Coffee, tea and fresh bakes in [Neighbourhood]</title>
+<meta name="description" content="[Cafe Name] is a neighbourhood cafe in [Neighbourhood]. Fresh coffee, tea and bakes, and a weekday morning pairing to start your day.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --oat: #F6EFE3;
+    --sand: #EADFC8;
+    --olive: #3F4A2B;
+    --terracotta: #A9482B;
+    --muted: #5B5F4A;
+    --display: "Fraunces", Georgia, "Times New Roman", serif;
+    --body: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--oat);
+    color: var(--olive);
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  a, button { min-height: 44px; }
+  a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--terracotta);
+    outline-offset: 3px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: var(--display); line-height: 1.15; margin: 0; }
+
+  /* Hero: split with big colour block */
+  .hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); min-height: 520px; }
+  .hero-text { display: flex; flex-direction: column; justify-content: center; padding: 72px 48px 72px max(24px, calc((100vw - 1080px) / 2 + 24px)); }
+  .eyebrow { font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.8125rem; color: var(--terracotta); margin: 0 0 16px; }
+  h1 { font-size: clamp(2.5rem, 6vw, 4.25rem); font-weight: 700; }
+  .welcome { font-size: 1.25rem; max-width: 30ch; margin: 20px 0 0; }
+  .hero-block {
+    background: var(--olive);
+    color: var(--oat);
+    display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+    padding: 56px 48px;
+    gap: 28px;
+  }
+  .hero-block svg { width: 96px; height: 96px; }
+  .hours h2 { font-size: 1.5rem; margin-bottom: 12px; }
+  .hours dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; }
+  .hours dt { font-weight: 700; }
+  .hours dd { margin: 0; }
+
+  /* Menu: cards with thin top rule */
+  section { padding: 80px 0; }
+  .section-head { margin-bottom: 40px; max-width: 52ch; }
+  .section-head h2 { font-size: clamp(1.875rem, 4vw, 2.5rem); }
+  .section-head p { color: var(--muted); margin: 12px 0 0; }
+  .menu-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .card { border-top: 4px solid var(--terracotta); background: var(--sand); padding: 28px 24px 32px; }
+  .card h3 { font-size: 1.5rem; margin-bottom: 20px; }
+  .card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+  .item-name { font-weight: 700; display: block; }
+  .item-desc { color: var(--muted); font-size: 0.9375rem; display: block; }
+
+  /* Weekday morning note */
+  .weekday { background: var(--terracotta); color: #fff; padding: 64px 0; }
+  .weekday .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 760px; }
+  .weekday h2 { font-size: clamp(1.75rem, 4vw, 2.375rem); }
+  .weekday p { margin: 0; font-size: 1.125rem; }
+  .weekday .tag { font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.8125rem; }
+
+  footer { background: var(--olive); color: var(--oat); padding: 48px 0; }
+  footer .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  footer h2 { font-size: 1.25rem; margin-bottom: 8px; }
+  footer p { margin: 0; }
+
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .hero-text { padding: 48px 16px; }
+    .hero-block { padding: 40px 16px; }
+    .wrap { padding: 0 16px; }
+    section { padding: 56px 0; }
+    .menu-grid { grid-template-columns: minmax(0, 1fr); }
+    footer .wrap { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">[Neighbourhood] cafe</p>
+    <h1>[Cafe Name]</h1>
+    <p class="welcome">[One-sentence welcome: a warm line about what the cafe is like.]</p>
+  </div>
+  <div class="hero-block">
+    <svg viewBox="0 0 96 96" role="img" aria-label="Coffee cup with steam" fill="none" stroke="#F6EFE3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 44h48v14a18 18 0 0 1-18 18h-12a18 18 0 0 1-18-18z"/>
+      <path d="M68 48h6a8 8 0 0 1 0 16h-8"/>
+      <path d="M34 34c-4-5 4-8 0-14M46 34c-4-5 4-8 0-14M58 34c-4-5 4-8 0-14"/>
+    </svg>
+    <div class="hours">
+      <h2>Opening hours</h2>
+      <dl>
+        <dt>Mon to Fri</dt><dd>[7:00am to 3:00pm]</dd>
+        <dt>Saturday</dt><dd>[8:00am to 4:00pm]</dd>
+        <dt>Sunday</dt><dd>[8:00am to 2:00pm]</dd>
+      </dl>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="menu">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>The menu</h2>
+        <p>Made fresh through the day. [Replace with the cafe's own items and prices.]</p>
+      </div>
+      <div class="menu-grid">
+        <article class="card">
+          <h3>Coffee</h3>
+          <ul>
+            <li><span class="item-name">Flat white</span><span class="item-desc">[Short description]</span></li>
+            <li><span class="item-name">Long black</span><span class="item-desc">[Short description]</span></li>
+            <li><span class="item-name">Latte</span><span class="item-desc">[Short description]</span></li>
+            <li><span class="item-name">Iced coffee</span><span class="item-desc">[Short description]</span></li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Tea and more</h3>
+          <ul>
+            <li><span class="item-name">Pot of tea</span><span class="item-desc">[Short description]</span></li>
+            <li><span class="item-name">Hot chocolate</span><span class="item-desc">[Short description]</span></li>
+            <li><span class="item-name">Fresh juice</span><span class="item-desc">[Short description]</span></li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Bakes and bites</h3>
+          <ul>
+            <li><span class="item-name">Butter croissant</span><span class="item-desc">[Short description]</span></li>
+            <li><span class="item-name">Pastry of the day</span><span class="item-desc">[Short description]</span></li>
+            <li><span class="item-name">Toastie</span><span class="item-desc">[Short description]</span></li>
+            <li><span class="item-name">Banana bread</span><span class="item-desc">[Short description]</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="weekday" id="weekday-mornings">
+    <div class="wrap">
+      <span class="tag">Weekday mornings</span>
+      <h2>Early Bird Pairing</h2>
+      <p>Any filter coffee or tea with the pastry of the day for [price], Monday to Friday until [10:30am]. [Offer is a suggestion: confirm with the cafe.]</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h2>[Cafe Name]</h2>
+      <p>Coffee, tea and fresh bakes.</p>
+    </div>
+    <div>
+      <h2>Find us</h2>
+      <p>[Street address]<br>[Neighbourhood, City, Postcode]</p>
+    </div>
+    <div>
+      <h2>Hours</h2>
+      <p>Mon to Fri [7:00am to 3:00pm]<br>Sat [8:00am to 4:00pm]<br>Sun [8:00am to 2:00pm]</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
